@@ -107,11 +107,11 @@ function MarkerPoint({ marker }: { marker: Marker }) {
         document.body.style.cursor = "auto";
       }}
     >
-      <sphereGeometry args={[hovered ? 4 : 3, 16, 16]} />
+      <sphereGeometry args={[hovered ? 1.5 : 1.2, 16, 16]} />
       <meshStandardMaterial
-        color="#000000"
-        emissive={hovered ? "#FFD700" : "#000000"}
-        emissiveIntensity={hovered ? 0.8 : 0}
+        color={hovered ? "#FFD700" : "#DAA520"}
+        emissive={hovered ? "#FFD700" : "#DAA520"}
+        emissiveIntensity={hovered ? 1.2 : 0.8}
       />
     </mesh>
   );
@@ -130,20 +130,18 @@ function GlobeWithCountries() {
 
       // Configure globe appearance
       const globeMaterial = globe.globeMaterial() as any;
-      globeMaterial.color = new Color("#FFFACD"); // Light soft yellow
-      globeMaterial.emissive = new Color("#FFFACD");
-      globeMaterial.emissiveIntensity = 0.2;
+      globeMaterial.color = new Color("#000000"); // Black background
+      globeMaterial.emissive = new Color("#000000");
+      globeMaterial.emissiveIntensity = 0.1;
       globeMaterial.shininess = 0.9;
 
-      // Add country polygons
+      // Add country polygons with dots
       globe
         .hexPolygonsData(countries.features)
-        .hexPolygonResolution(3)
-        .hexPolygonMargin(0.7)
-        .showAtmosphere(true)
-        .atmosphereColor("#FFFFFF")
-        .atmosphereAltitude(0.1)
-        .hexPolygonColor(() => "rgba(184,134,11,0.7)"); // Dark yellow
+        .hexPolygonResolution(4) // Higher resolution for more dots
+        .hexPolygonMargin(0.3) // Less margin for denser dots
+        .showAtmosphere(false)
+        .hexPolygonColor(() => "rgba(255,250,205,0.9)"); // Light yellow dots
 
       setIsInitialized(true);
     }
